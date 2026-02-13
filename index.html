@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PB29 DEEP | BGMI Pro Player</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron', sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#000;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle at 20% 30%, #ffcc00 0%, transparent 40%),
+               radial-gradient(circle at 80% 70%, #ff6600 0%, transparent 40%);
+    animation:moveBg 10s infinite alternate;
+    z-index:-1;
+}
+
+@keyframes moveBg{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-50px);}
+}
+
+/* Hero Section */
+header{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:50px;
+    padding:0 10%;
+    flex-wrap:wrap;
+}
+
+/* Text Side */
+.hero-text{
+    max-width:500px;
+}
+
+.hero-text h1{
+    font-size:65px;
+    color:#ffcc00;
+    text-shadow:0 0 25px #ffcc00;
+}
+
+.hero-text p{
+    font-size:20px;
+    margin-top:15px;
+    letter-spacing:2px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:14px 40px;
+    background:#ffcc00;
+    color:black;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:white;
+    transform:scale(1.1);
+}
+
+/* PUBG Image */
+.hero-img img{
+    width:350px;
+    animation:float 3s ease-in-out infinite;
+    filter:drop-shadow(0 0 25px #ffcc00);
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+/* Sections */
+section{
+    padding:100px 10%;
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.section-title{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:50px;
+    color:#ffcc00;
+    text-shadow:0 0 15px #ffcc00;
+}
+
+/* About */
+.about{
+    text-align:center;
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* Stats */
+.stats{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.stat-box{
+    background:#111;
+    padding:35px;
+    border-radius:15px;
+    width:220px;
+    text-align:center;
+    transition:0.3s;
+    border:1px solid #ffcc00;
+}
+
+.stat-box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px #ffcc00;
+}
+
+.stat-box h2{
+    color:#ffcc00;
+    font-size:32px;
+}
+
+/* Footer */
+footer{
+    background:#111;
+    text-align:center;
+    padding:20px;
+    font-size:14px;
+    border-top:1px solid #ffcc00;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="hero-text">
+        <h1>PB29 DEEP</h1>
+        <p>BGMI / PUBG Competitive Player</p>
+        <a href="#about" class="btn">ENTER BATTLEFIELD</a>
+    </div>
+
+    <div class="hero-img">
+        <img src="https://pngimg.com/uploads/pubg/pubg_PNG38.png" alt="PUBG Character">
+    </div>
+</header>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about">
+        <p>
+            I'm PB29 DEEP, an aggressive BGMI player known for clutch fights,
+            sharp aim and smart rotations. I specialize in squad domination,
+            close combat and sniper control. Grinding to reach Conqueror every season.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Battle Stats</h2>
+    <div class="stats">
+        <div class="stat-box">
+            <h2>5.2</h2>
+            <p>K/D Ratio</p>
+        </div>
+        <div class="stat-box">
+            <h2>450+</h2>
+            <p>Matches</p>
+        </div>
+        <div class="stat-box">
+            <h2>52%</h2>
+            <p>Win Rate</p>
+        </div>
+        <div class="stat-box">
+            <h2>Conqueror</h2>
+            <p>Highest Tier</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Connect With Me</h2>
+    <div class="about">
+        <p>📷 Instagram: @deepbhullar69</p>
+        <p>🎥 YouTube: PB29 DEEP</p>
+        <p>🎮 BGMI ID: 591435213</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 PB29 DEEP | All Rights Reserved
+</footer>
+
+<script>
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        const secTop = sec.getBoundingClientRect().top;
+        if(secTop < window.innerHeight - 100){
+            sec.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
